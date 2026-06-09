@@ -29,7 +29,6 @@ public class RmqService : IRmqService
     {
         await InitializeAsync();
         
-        // Объявляем очередь (безопасно вызывать повторно)
         await _channel!.QueueDeclareAsync(
             queue: key,
             durable: false,
